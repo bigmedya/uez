@@ -3,7 +3,7 @@ import { defineConfig, Plugin } from "vite";
 import path from "path";
 import fs from "fs";
 import { createServer } from "./server";
-import { injectSeoIntoIndexHtml } from "./shared/seo";
+import { injectSeoIntoIndexHtml, getPublicPathsForPrerender } from "./shared/seo";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => ({
     },
     chunkSizeWarningLimit: 1200,
   },
-  plugins: [seoInjectPlugin(), expressPlugin(), oneSignalCopyPlugin()],
+  plugins: [publicRouteShellsPlugin(), seoInjectPlugin(), expressPlugin(), oneSignalCopyPlugin()],
   esbuild: {
     jsx: 'automatic',
     jsxImportSource: 'react'
@@ -204,6 +204,25 @@ function oneSignalCopyPlugin(): Plugin {
         }
       } catch (error) {
         console.error("❌ OneSignal: .htaccess güncellenemedi:", error);
+      }
+    },
+  };
+}
+
+/** Replace old prerender entry points with the current bundle on every build. */
+function publicRouteShellsPlugin(): Plugin {
+  return {
+    name: "public-route-shells",
+    apply: "build",
+    closeBundle() {
+      const out = path.resolve("dist/spa");
+      const template = fs.readFileSync(path.join(out, "index.html"), "utf8");
+      const origin = "https://uluslararasiekonomizirvesi.org";
+      for (const route of new Set([...getPublicPathsForPrerender(), "/arsiv/2026/", "/kayit-ol/", "/paketler/", "/m/"])) {
+        if (route === "/") continue;
+        const target = path.join(out, route.replace(/^\//, ""), "index.html");
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, injectSeoIntoIndexHtml(template, route, origin));
       }
     },
   };
