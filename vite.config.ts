@@ -1,3 +1,4 @@
+import { publicContent, publicContact } from "./shared/publicContent";
 import { defineConfig, Plugin } from "vite";
 import path from "path";
 import fs from "fs";
@@ -114,6 +115,25 @@ function expressPlugin(): Plugin {
     name: "express-plugin",
     apply: "serve", // Only apply during development (serve mode)
     configureServer(server) {
+      if (process.env.UEZ_PREVIEW_ORIGIN) {
+        const origin = process.env.UEZ_PREVIEW_ORIGIN.replace(/\/$/, "");
+        server.middlewares.use(async (req, res, next) => {
+          const url = new URL(req.url || "/", "http://localhost");
+          const content = /^\/api\/(settings|homepage|speakers|program|sponsors|contact|about|archive|faq|uez2026|contracts)(\/|$)/.test(url.pathname);
+          const image = /^\/(uploads|speakers)\//.test(url.pathname);
+          if (!content && !image) return next();
+          if (req.method !== "GET") { res.statusCode = 405; res.end("Read-only content preview"); return; }
+          try {
+            const response = await fetch(origin + url.pathname + url.search, { signal: AbortSignal.timeout(15000) });
+            res.statusCode = response.status;
+            res.setHeader("Content-Type", response.headers.get("content-type") || "application/octet-stream");
+            if (content && response.ok) {
+              const data = await response.json();
+              res.end(JSON.stringify(url.pathname === "/api/contact" ? publicContact(data) : publicContent(data)));
+            } else res.end(Buffer.from(await response.arrayBuffer()));
+          } catch { res.statusCode = 502; res.end("Public content source unavailable"); }
+        });
+      }
       const app = createServer();
 
       // Add Express app as middleware to Vite dev server

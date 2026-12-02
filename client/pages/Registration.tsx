@@ -103,7 +103,7 @@ export default function Registration() {
   useEffect(() => {
     // URL'den UTM parametrelerini parse et
     const currentUtmData = parseUTMFromSearchParams(searchParams);
-    
+
     if (isValidUTMData(currentUtmData)) {
       // Yeni UTM verisi varsa kaydet
       setUtmData(currentUtmData);
@@ -1355,8 +1355,8 @@ export default function Registration() {
                         <div className="bg-blue-50 border-l-4 border-blue-400 p-4 text-sm">
                           <p className="text-gray-700">
                             <strong>*</strong>Ödemenizi banka havalesi ve kredi kartı ile ödeme yapan katılımcıların imzalı başvuru formunu{" "}
-                            <a href="mailto:uez2026@epsevent.com" className="text-blue-600 hover:underline">
-                              uez2026@epsevent.com
+                            <a href="#" className="text-blue-600 hover:underline">
+
                             </a>{" "}
                             adresine göndermelidir.
                           </p>
@@ -1386,7 +1386,7 @@ export default function Registration() {
                       <p className="font-medium text-purple-dark">{t("registration.contactCompany")}</p>
                       <p>{t("registration.contactTel")}</p>
                       <p>
-                        <a href="mailto:uez2026@epsevent.com" className="text-orange-primary hover:underline">
+                        <a href="#" className="text-orange-primary hover:underline">
                           {t("registration.contactEmail")}
                         </a>
                       </p>

@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export interface HeroData {
@@ -41,7 +42,8 @@ async function fetchHomepage(locale?: string): Promise<HomepageData> {
   const url = locale === "en" || locale === "tr" ? `/api/homepage?locale=${locale}` : "/api/homepage";
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch homepage data");
-  return res.json();
+  const data = await res.json();
+  return locale ? publicContent(data) : data;
 }
 
 async function updateHomepage(data: Partial<HomepageData>): Promise<HomepageData> {

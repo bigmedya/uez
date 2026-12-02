@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getApiBase } from "@shared/getApiBase";
@@ -24,7 +25,7 @@ export interface SiteSettings {
 }
 
 const defaultSettings: SiteSettings = {
-  siteTitle: "UEZ 2026 - Uluslararası Ekonomi Zirvesi",
+  siteTitle: "UEZ 2027 - Uluslararası Ekonomi Zirvesi",
   metaDescription: "",
   metaKeywords: "",
   email: "info@uez.org.tr",
@@ -48,7 +49,7 @@ async function fetchSettings(locale?: string): Promise<SiteSettings> {
   const path = locale ? `/api/settings?locale=${encodeURIComponent(locale)}` : "/api/settings";
   const res = await fetch(`${getApiBase()}${path}`);
   if (!res.ok) throw new Error("Failed to fetch settings");
-  return res.json();
+  return publicContent(await res.json());
 }
 
 export function useSiteSettings() {

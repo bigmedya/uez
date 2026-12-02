@@ -1,11 +1,12 @@
+import { SUMMIT_TITLE, SUMMIT_DESCRIPTION, THEME_TEXT, STRENGTH_TEXT } from "./summit2027";
 /** Sunucu ve client'ta aynı title/meta için tek kaynak */
 
-export const SITE_TITLE = "UEZ 2026 - Uluslararası Ekonomi Zirvesi";
+export const SITE_TITLE = "UEZ 2027 - Uluslararası Ekonomi Zirvesi";
 export const DEFAULT_DESCRIPTION =
-  "BÜYÜK DÖNÜŞÜM: Dayanıklı ve sürdürülebilir bir küresel sisteme geçişin pusulası";
+  SUMMIT_DESCRIPTION;
 
 /** UEZ 2026 etkinlik sayfası başlığı (ana sayfadan ayırt için) */
-export const UEZ_2026_PAGE_TITLE = "UEZ 2026 Etkinlik Bilgisi - Uluslararası Ekonomi Zirvesi";
+export const UEZ_2026_PAGE_TITLE = "2026 Etkinlik Arşivi | UEZ 2027";
 
 export const NOT_FOUND_TITLE = `404 - Sayfa Bulunamadı | ${SITE_TITLE}`;
 
@@ -29,11 +30,11 @@ const ROUTE_DESCRIPTIONS: Record<string, string> = {
   "/hakkimizda/":
     "Uluslararası Ekonomi Zirvesi hakkında bilgi edinin. Dayanıklı ve sürdürülebilir bir küresel sisteme geçişin pusulası.",
   "/uez-2026/":
-    "UEZ 2026 etkinlik bilgileri, konular, program ve İstanbul'da gerçekleşecek zirve detayları.",
+    "UEZ 2026 etkinlik bilgileri, konular, program ve Sapanca'da gerçekleşen zirve detayları.",
   "/paketler/": "UEZ 2026 katılım paketleri, sponsorluk seçenekleri ve fırsatlar.",
-  "/bize-ulasin/": "UEZ 2026 iletişim bilgileri, adres ve bize ulaşın formu.",
+  "/bize-ulasin/": "UEZ 2027 iletişim bilgileri, adres ve bize ulaşın formu.",
   "/stars-of-regions/": "Bölgelerin Yıldızları ödülü ve katılımcı bilgileri.",
-  "/m/": "UEZ 2026 mobil etkinlik sayfası.",
+  "/m/": "UEZ 2027 mobil etkinlik sayfası.",
   "/cerez-politikasi/": "UEZ web sitesi çerez kullanım politikası.",
   "/acik-riza-metni/": "UEZ açık rıza ve kişisel veri işleme metni.",
   "/aydinlatma-metni/": "UEZ aydınlatma metni ve KVKK bilgilendirmesi.",
@@ -53,7 +54,7 @@ const VALID_ARCHIVE_YEARS = new Set([
 export function getPublicPathsForPrerender(): string[] {
   const paths = Object.keys(ROUTE_TITLES).filter((p) => !p.startsWith(ADMIN_BASE_PATH));
   const archivePaths = [...VALID_ARCHIVE_YEARS].map((y) => `/arsiv/${y}`);
-  return ["/", ...paths.filter((p) => p !== "/"), ...archivePaths];
+  return ["/", "/arsiv/2026/zirve/", ...paths.filter((p) => p !== "/"), ...archivePaths];
 }
 
 /** Verilen path'in bilinen bir sayfa olup olmadığını döner. 404 sayfaları için noindex kullanılır. */
@@ -80,12 +81,12 @@ export function getPageTitle(pathname: string, year?: string): string {
   if (normalizedPath.startsWith(ADMIN_BASE_PATH)) {
     return normalizedPath === `${ADMIN_BASE_PATH}/login/` ? "Yönetim Girişi" : "Yönetim Paneli";
   }
-  return ROUTE_TITLES[normalizedPath] ?? "UEZ 2026";
+  return ROUTE_TITLES[normalizedPath] ?? "UEZ 2027";
 }
 
 export function getPageDescription(pathname: string, year?: string): string {
   const path = normalizePathname(pathname);
-  if (path === "/") return "2027'de görüşmek üzere!";
+  if (path === "/") return SUMMIT_DESCRIPTION;
   if (path.startsWith("/arsiv/")) {
     const y = year ?? path.replace("/arsiv/", "").split("/")[0];
     return `Uluslararası Ekonomi Zirvesi ${y} etkinliğine ait konuşmacılar, program ve sponsor bilgileri.`;
@@ -105,8 +106,8 @@ function normalizePathname(pathname: string): string {
 export function getFullTitle(pathname?: string, year?: string): string {
   if (!pathname) return SITE_TITLE;
   const path = normalizePathname(pathname);
-  if (path === "/") return "2027'de görüşmek üzere! | Uluslararası Ekonomi Zirvesi";
-  if (path === "/arsiv/2026/zirve/") return "UEZ 2026 | Zirve Arşivi";
+  if (path === "/") return SUMMIT_TITLE;
+  if (path === "/arsiv/2026/zirve/") return "2026 Zirve Arşivi | UEZ 2027";
   if (!isKnownPath(path)) return NOT_FOUND_TITLE;
   if (path === "/uez-2026/") return UEZ_2026_PAGE_TITLE;
   const archiveYear = path.startsWith("/arsiv/") ? path.replace("/arsiv/", "").split("/")[0] : undefined;
@@ -133,7 +134,7 @@ export function getSocialMetaTagsHtml(
   description?: string
 ): string {
   const url = `${origin}${pathname}`;
-  const image = `${origin}/og-image.jpg`;
+  const image = `${origin}/og-2027.png`;
   const titleEsc = escapeHtml(fullTitle);
   const descEsc = escapeHtml(description ?? DEFAULT_DESCRIPTION);
   return [
@@ -172,12 +173,10 @@ function getStaticBodyContent(path: string, origin: string): string {
   ];
 
   const navLinks: [string, string][] = [
-    ["UEZ 2026", "/uez-2026/"],
-    ["Program", "/#program"],
+    ["UEZ 2027", "/"],
     ["Hakkımızda", "/hakkimizda/"],
     ["Stars of Region", "/stars-of-regions/"],
     ["Bize Ulaşın", "/bize-ulasin/"],
-    ["Paketler", "/paketler/"],
   ];
 
   const navItems = navLinks
@@ -196,7 +195,7 @@ function getStaticBodyContent(path: string, origin: string): string {
   let mainContent = DEFAULT_DESCRIPTION;
 
   if (path === "/") {
-    return '<main><h1>2027&#39;de görüşmek üzere!</h1><a href="/arsiv/2026/zirve/">2026 arşivi</a></main>';
+    return `<main><section><p>16. ULUSLARARASI EKONOMİ ZİRVESİ</p><h1>YENİ DENGE ARAYIŞI</h1><p>8–11 Nisan 2027 · Sapanca</p><p>İş dünyası 16. kez UEZ’de buluşuyor</p><a href="/arsiv/2026/zirve/">2026 arşivini keşfedin</a></section><section><h2>Yeni Denge Arayışı</h2><p>${THEME_TEXT}</p></section><section><h2>UEZ’in gücü</h2><p>${STRENGTH_TEXT}</p><p>16 yıl aralıksız · 1.500+ katılımcı · 2.078 haber · 81,4 milyon medya erişimi</p><small>2026 verileri</small></section></main>`;
   } else if (path === "/hakkimizda/") {
     h1 = "Hakkımızda";
     mainContent =
@@ -204,7 +203,7 @@ function getStaticBodyContent(path: string, origin: string): string {
   } else if (path === "/uez-2026/") {
     h1 = "UEZ 2026 Etkinlik Bilgisi";
     mainContent =
-      "UEZ 2026, 9-12 Nisan tarihlerinde İstanbul'da gerçekleşecek. Konular, program ve zirve bilgileri.";
+      "UEZ 2026, 9-12 Nisan tarihlerinde Sapanca'da gerçekleşen. Konular, program ve zirve bilgileri.";
   } else if (path === "/paketler/") {
     h1 = "Paketler";
     mainContent = "Katılım ve sponsorluk paketleri hakkında bilgi alın.";
@@ -264,12 +263,12 @@ export { getStaticBodyContent };
 
 /** Event JSON-LD için tek kaynak; origin ile URL'ler dinamik olur. */
 const EVENT_JSON_LD = {
-  startDate: "2026-04-09",
-  endDate: "2026-04-12",
+  startDate: "2027-04-08",
+  endDate: "2027-04-11",
   name: SITE_TITLE,
-  alternateName: "International Economy Summit 2026",
+  alternateName: "International Economy Summit 2027",
   description: DEFAULT_DESCRIPTION,
-  location: { name: "İstanbul", addressLocality: "İstanbul", addressCountry: "TR" },
+  location: { name: "Sapanca", addressLocality: "Sapanca", addressCountry: "TR" },
   sameAs: [
     "https://www.linkedin.com/company/uluslararasiekonomizirvesi",
     "https://www.facebook.com/UEkonomiZirvesi",
@@ -300,22 +299,14 @@ function getEventJsonLd(origin: string): string {
         addressCountry: EVENT_JSON_LD.location.addressCountry,
       },
     },
-    image: [`${base}/og-image.jpg`],
+    image: [`${base}/og-2027.png`],
     organizer: {
       "@type": "Organization",
       name: EVENT_JSON_LD.name,
       url: base,
       sameAs: EVENT_JSON_LD.sameAs,
     },
-    offers: {
-      "@type": "Offer",
-      url: `${base}/paketler/`,
-      price: "0",
-      priceCurrency: "TRY",
-      availability: "https://schema.org/InStock",
-      validFrom: "2026-01-01",
-    },
-    performer: { "@type": "Organization", name: "UEZ 2026 Konuşmacıları" },
+
   };
   // Sayfa kaynağında okunabilir olsun diye 2 boşluk indent
   return JSON.stringify(ld, null, 2);

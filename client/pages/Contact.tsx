@@ -88,9 +88,9 @@ export default function Contact() {
 
   const hero = data?.hero;
   const infoSection = data?.infoSection;
-  const contactCards = data?.contactCards?.sort((a, b) => a.order - b.order) || [];
+  const contactCards = data?.contactCards?.length ? [...data.contactCards].sort((a, b) => a.order - b.order) : [{ id: 0, icon: "location", title: "Konum", lines: ["Sapanca"], color: "purple", order: 0 }];
   const formSection = data?.formSection;
-  const mapSection = data?.mapSection;
+
 
   return (
     <div className="min-h-screen">
@@ -296,60 +296,6 @@ export default function Contact() {
           </div>
         </div>
       </main>
-
-      {/* Map Section */}
-      {mapSection && (
-        <section className="bg-gray-light py-16">
-          <div className="container mx-auto px-8 lg:px-16">
-            <h2 className="text-3xl lg:text-4xl font-semibold text-purple-dark text-center mb-8">
-              {mapSection.title || t("contact.mapTitle")}
-            </h2>
-            <div className="max-w-6xl mx-auto">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                {mapSection.embedUrl ? (
-                  <div className="relative w-full h-[300px] lg:h-[450px]">
-                    <iframe
-                      src={mapSection.embedUrl}
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="w-full h-full"
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-purple-dark/90 via-purple-dark/50 to-transparent">
-                      <h3 className="text-2xl font-bold mb-2 text-white">{mapSection.venueName}</h3>
-                      <p className="text-lg text-white">{mapSection.venueDetails}</p>
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <img
-                      src={mapSection.image}
-                      alt={mapSection.venueName}
-                      className="w-full h-[300px] lg:h-[450px] object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-purple-dark/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                      <h3 className="text-2xl font-bold mb-2">{mapSection.venueName}</h3>
-                      <p className="text-lg text-white">{mapSection.venueDetails}</p>
-                    </div>
-                    <a
-                      href="https://maps.app.goo.gl/3rr66eqWefvQfnbW6"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="absolute top-4 right-4 px-4 py-2 bg-white/90 hover:bg-white text-purple-dark rounded-lg font-semibold transition-colors shadow-lg"
-                    >
-                      {t("contact.openMap")}
-                    </a>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Footer */}
       <Footer />

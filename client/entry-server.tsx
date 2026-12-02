@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
@@ -24,19 +25,19 @@ async function prefetchHomepage(queryClient: QueryClient, origin: string): Promi
   await Promise.all([
     queryClient.prefetchQuery({
       queryKey: ["settings", locale],
-      queryFn: () => fetch(`${origin}/api/settings?locale=${locale}`).then((r) => r.json()),
+      queryFn: () => fetch(`${origin}/api/settings?locale=${locale}`).then((r) => r.json()).then(publicContent),
     }),
     queryClient.prefetchQuery({
       queryKey: ["sponsors", "2026", locale],
       queryFn: () =>
-        fetch(`${origin}/api/sponsors?year=2026&locale=${locale}`).then((r) => r.json()),
+        fetch(`${origin}/api/sponsors?year=2026&locale=${locale}`).then((r) => r.json()).then(publicContent),
     }),
     queryClient.prefetchQuery({
       queryKey: ["speakers", "2026", locale],
       queryFn: async () => {
         const res = await fetch(`${origin}/api/speakers?year=2026&locale=${locale}`);
         if (!res.ok) return [];
-        const data = await res.json();
+        const data = publicContent(await res.json());
         if (Array.isArray(data)) return data;
         if (data?.speakers && Array.isArray(data.speakers)) return data.speakers;
         return [];
@@ -68,13 +69,13 @@ export async function render(url: string, origin: string): Promise<SSRResult> {
   if (pathname === "/hakkimizda") {
     await queryClient.prefetchQuery({
       queryKey: ["about", locale],
-      queryFn: () => fetch(`${origin}/api/about?locale=${locale}`).then((r) => r.json()),
+      queryFn: () => fetch(`${origin}/api/about?locale=${locale}`).then((r) => r.json()).then(publicContent),
     }).catch(() => {}); 
   }
   if (pathname === "/bize-ulasin") {
     await queryClient.prefetchQuery({
       queryKey: ["contact", locale],
-      queryFn: () => fetch(`${origin}/api/contact?locale=${locale}`).then((r) => r.json()),
+      queryFn: () => fetch(`${origin}/api/contact?locale=${locale}`).then((r) => r.json()).then(publicContent),
     }).catch(() => {});
   }
 

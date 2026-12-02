@@ -120,26 +120,9 @@ export default function Header() {
 
           {/* Desktop Navigation - Center */}
           <nav className="hidden xl:flex items-center gap-6 2xl:gap-10">
-            <Link
-              to="/uez-2026/"
-              className={cn("text-sm 2xl:text-base font-medium transition-colors whitespace-nowrap", isLightHeader ? "text-gray-900 hover:text-purple-primary" : "text-white hover:text-orange-primary")}
-            >
-              {t("header.uez2026")}
-            </Link>
-            <Link
-              to="/arsiv/2026/zirve/#program"
-              onClick={(e) => handleHomeAnchorClick(e, pathname, hash, "program")}
-              className={cn("text-sm 2xl:text-base font-medium transition-colors whitespace-nowrap", isLightHeader ? "text-gray-900 hover:text-purple-primary" : "text-white hover:text-orange-primary")}
-            >
-              {t("header.program")}
-            </Link>
-            <Link
-              to="/arsiv/2026/zirve/#sponsorlar"
-              onClick={(e) => handleHomeAnchorClick(e, pathname, hash, "sponsorlar")}
-              className={cn("text-sm 2xl:text-base font-medium transition-colors whitespace-nowrap", isLightHeader ? "text-gray-900 hover:text-purple-primary" : "text-white hover:text-orange-primary")}
-            >
-              {t("header.sponsors")}
-            </Link>
+            <Link to="/" className={cn("font-medium text-sm", isLightHeader ? "text-purple-dark" : "text-white")}>UEZ 2027</Link>
+
+
             <Link
               to="/hakkimizda/"
               className={cn("text-sm 2xl:text-base font-medium transition-colors whitespace-nowrap", isLightHeader ? "text-gray-900 hover:text-purple-primary" : "text-white hover:text-orange-primary")}
@@ -147,7 +130,7 @@ export default function Header() {
               {t("header.about")}
             </Link>
             {/* Arşiv Dropdown */}
-            <div 
+            <div
               ref={archiveRef}
               className="relative"
               onMouseEnter={() => setArchiveOpen(true)}
@@ -164,7 +147,7 @@ export default function Header() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              
+
               {archiveOpen && (
                 <div className="absolute top-full left-0 pt-2 z-50">
                   <div className="bg-white rounded-lg shadow-xl min-w-[180px] py-2">
@@ -182,7 +165,7 @@ export default function Header() {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
                         </button>
-                        
+
                         {activeYearMenu === item.year && (
                           <div className="absolute left-full top-0 pl-1">
                             <div className="bg-white rounded-lg shadow-xl min-w-[160px] py-2">
@@ -196,8 +179,8 @@ export default function Header() {
                                 .map((subKey) => (
                                   <Link
                                     key={subKey}
-                                    to={subKey.startsWith("uez") 
-                                      ? `/arsiv/${item.year}#uez` 
+                                    to={subKey.startsWith("uez")
+                                      ? `/arsiv/${item.year}#uez`
                                       : `/arsiv/${item.year}#${subItemKeyToAnchor[subKey] || subKey}`
                                     }
                                     className="block px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
@@ -263,7 +246,7 @@ export default function Header() {
                   </button>
                 )
               )}
-              
+
               {/* Canlı (eng) Link */}
               {settings.liveButtonActive && settings.liveButtonUrl_en && (
                 <a
@@ -355,33 +338,9 @@ export default function Header() {
         {mobileMenuOpen && (
           <div className="xl:hidden fixed inset-0 top-[100px] lg:top-[120px] bg-purple-dark z-50 overflow-y-auto">
             <nav className="flex flex-col p-4 space-y-4 min-h-full">
-              <Link
-                to="/uez-2026/"
-                className="text-white text-lg font-medium hover:text-orange-primary transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {t("header.uez2026")}
-              </Link>
-              <Link
-                to="/arsiv/2026/zirve/#program"
-                className="text-white text-lg font-medium hover:text-orange-primary transition-colors py-2"
-                onClick={(e) => {
-                  handleHomeAnchorClick(e, pathname, hash, "program");
-                  setMobileMenuOpen(false);
-                }}
-              >
-                {t("header.program")}
-              </Link>
-              <Link
-                to="/arsiv/2026/zirve/#sponsorlar"
-                className="text-white text-lg font-medium hover:text-orange-primary transition-colors py-2"
-                onClick={(e) => {
-                  handleHomeAnchorClick(e, pathname, hash, "sponsorlar");
-                  setMobileMenuOpen(false);
-                }}
-              >
-                {t("header.sponsors")}
-              </Link>
+              <Link to="/" className={cn("font-medium text-sm", isLightHeader ? "text-purple-dark" : "text-white")}>UEZ 2027</Link>
+
+
               <Link
                 to="/hakkimizda/"
                 className="text-white text-lg font-medium hover:text-orange-primary transition-colors py-2"
@@ -424,8 +383,8 @@ export default function Header() {
                               .map((subKey) => (
                                 <Link
                                   key={subKey}
-                                  to={subKey.startsWith("uez") 
-                                    ? `/arsiv/${item.year}#uez` 
+                                  to={subKey.startsWith("uez")
+                                    ? `/arsiv/${item.year}#uez`
                                     : `/arsiv/${item.year}#${subItemKeyToAnchor[subKey] || subKey}`
                                   }
                                   className="block text-white/60 text-sm hover:text-orange-primary transition-colors py-1.5"

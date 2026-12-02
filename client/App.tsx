@@ -71,14 +71,15 @@ export function AppRoutes() {
           <Route path="/kayit-ol" element={<NotFound />} />
           
           {/* Public routes */}
+          <Route path="/arsiv/2026/" element={<Navigate to="/arsiv/2026/zirve/" replace />} />
           <Route path="/arsiv/2026/zirve/" element={<Index />} />
           <Route path="/hakkimizda/" element={<About />} />
           <Route path="/uez-2026/" element={<UEZ2026 />} />
           <Route path="/kayit-ol/" element={<NotFound />} />
-          <Route path="/paketler/" element={<Packages />} />
+          <Route path="/paketler/" element={<Navigate to="/" replace />} />
           <Route path="/bize-ulasin/" element={<Contact />} />
           <Route path="/stars-of-regions/" element={<StarsOfRegions />} />
-          <Route path="/m" element={<MobileEventPage />} />
+          <Route path="/m" element={<Navigate to="/arsiv/2026/zirve/" replace />} />
           <Route path="/arsiv/:year" element={<Archive />} />
 
           {/* Contract pages - trailing slash yönlendirmeleri */}

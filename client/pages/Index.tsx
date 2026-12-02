@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -59,7 +60,7 @@ function nameForSort(name: string): string {
 async function fetchSpeakers2026(locale: string): Promise<Speaker[]> {
   const res = await fetch(`${getApiBase()}/api/speakers?year=${YEAR_2026}&locale=${locale}`);
   if (!res.ok) throw new Error(`Speakers request failed: ${res.status}`);
-  const data = await res.json();
+  const data = publicContent(await res.json());
   if (Array.isArray(data)) return data;
   if (data?.speakers && Array.isArray(data.speakers)) return data.speakers;
   return [];
@@ -114,7 +115,7 @@ interface ProgramDay {
 async function fetchProgram2026(locale: string): Promise<{ days: ProgramDay[] }> {
   const res = await fetch(`${getApiBase()}/api/program?year=${parseInt(YEAR_2026, 10)}&locale=${locale}`);
   if (!res.ok) throw new Error(`Program request failed: ${res.status}`);
-  const data = await res.json();
+  const data = publicContent(await res.json());
   return { days: data?.days ?? [] };
 }
 
@@ -776,7 +777,7 @@ export default function Index() {
       )}
 
       {/* FAQ section */}
-      <FAQ />
+
 
       {/* Footer */}
       <Footer />

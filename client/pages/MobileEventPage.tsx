@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import * as React from "react";
 import { useState, useEffect, useMemo } from "react";
 import * as Separator from "@radix-ui/react-separator";
@@ -180,12 +181,12 @@ function ProgramContent({ locale }: { locale: "tr" | "en" }) {
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const { data, isLoading } = useQuery({
     queryKey: ["program", MOBILE_YEAR, locale],
-    queryFn: () => fetch(`/api/program?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()),
+    queryFn: () => fetch(`/api/program?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()).then(publicContent),
     staleTime: 1000 * 60 * 5,
   });
   const { data: speakersData } = useQuery({
     queryKey: ["speakers", MOBILE_YEAR, locale],
-    queryFn: () => fetch(`/api/speakers?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()),
+    queryFn: () => fetch(`/api/speakers?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()).then(publicContent),
     staleTime: 1000 * 60 * 5,
   });
   const speakersList = Array.isArray(speakersData) ? speakersData : (speakersData?.speakers ?? []);
@@ -491,7 +492,7 @@ function SpeakersContent({ locale }: { locale: "tr" | "en" }) {
   const [selectedSpeaker, setSelectedSpeaker] = useState<SpeakerItem | null>(null);
   const { data, isLoading } = useQuery({
     queryKey: ["speakers", MOBILE_YEAR, locale],
-    queryFn: () => fetch(`/api/speakers?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()),
+    queryFn: () => fetch(`/api/speakers?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()).then(publicContent),
     staleTime: 1000 * 60 * 5,
   });
   const rawList: SpeakerItem[] = Array.isArray(data) ? data : (data?.speakers ?? []);
@@ -635,7 +636,7 @@ function SponsorsContent({ locale }: { locale: "tr" | "en" }) {
   const { t } = useTranslation();
   const { data, isLoading } = useQuery({
     queryKey: ["sponsors", MOBILE_YEAR, locale],
-    queryFn: () => fetch(`/api/sponsors?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()),
+    queryFn: () => fetch(`/api/sponsors?year=${MOBILE_YEAR}&locale=${locale}`).then((r) => r.json()).then(publicContent),
     staleTime: 1000 * 60 * 5,
   });
   const categories = (data?.categories || []).filter(

@@ -193,7 +193,7 @@ export function PWAInstallModal() {
             </div>
             <div>
               <DialogTitle className="text-lg font-semibold text-white m-0">
-                {showInstructions ? "Ana ekrana nasıl eklenir?" : "UEZ 2026"}
+                {showInstructions ? "Ana ekrana nasıl eklenir?" : "UEZ 2027"}
               </DialogTitle>
               <DialogDescription className="text-white/85 text-sm mt-0.5">
                 {showInstructions ? "Aşağıdaki adımları izleyin" : "Ana ekrana ekleyerek hızlı erişim sağlayın."}

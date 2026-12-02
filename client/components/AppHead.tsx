@@ -43,8 +43,8 @@ export function AppHead() {
     typeof window !== "undefined" ? `${window.location.origin}${pathname}` : "";
   const ogImage =
     typeof window !== "undefined"
-      ? `${window.location.origin}/og-image.jpg`
-      : "/og-image.jpg";
+      ? `${window.location.origin}/og-2027.png`
+      : "/og-2027.png";
 
   useEffect(() => {
     document.title = fullTitle;
@@ -57,8 +57,8 @@ export function AppHead() {
       <title>{fullTitle}</title>
       <meta name="description" content={pageDescription} />
       
-      <meta name="keywords" content="UEZ, uluslararası ekonomi zirvesi, UEZ 2026, ekonomi, zirve, sürdürülebilir sistem, küresel dönüşüm, ekonomi konferansı" />
-      <meta name="author" content="UEZ 2026 - Uluslararası Ekonomi Zirvesi" />
+      <meta name="keywords" content="UEZ, uluslararası ekonomi zirvesi, UEZ 2027, ekonomi, zirve, Yeni Denge Arayışı, Sapanca, 8–11 Nisan 2027, ekonomi konferansı" />
+      <meta name="author" content="UEZ 2027 - Uluslararası Ekonomi Zirvesi" />
       <meta name="robots" content={is404 ? "noindex, follow" : "index, follow"} />
 
       {/* Open Graph */}
@@ -81,7 +81,7 @@ export function AppHead() {
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={pageDescription} />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content="UEZ 2026 - Uluslararası Ekonomi Zirvesi" />
+      <meta name="twitter:image:alt" content="UEZ 2027 - Uluslararası Ekonomi Zirvesi" />
 
       {/* Canonical URL */}
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}

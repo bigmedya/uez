@@ -1,3 +1,4 @@
+import { publicContent, publicContact, isWithdrawn } from "../shared/publicContent";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -261,6 +262,20 @@ export function createServer(options?: CreateServerOptions) {
       res.set("Content-Type", "text/html").send(html);
     });
   }
+
+  // Public content reads are sanitized without mutating production CMS records.
+  app.use((req, res, next) => {
+    const paths = /^\/api\/(speakers(?:\/[^/]+)?|program(?:\/homepage)?|sponsors|contact|homepage|settings|faq(?:\/active)?|archive(?:\/[^/]+)?|uez2026(?:\/public)?|uez-2026|contracts(?:\/slug\/[^/]+)?)$/;
+    const isPublicRead = req.method === "GET" && paths.test(req.path) && req.query.forAdmin !== "1" && !req.headers.authorization && (req.query.locale || req.query.year || /\/program(?:\/homepage)?$|\/faq\/active$|\/speakers\/[^/]+$/.test(req.path));
+    if (isPublicRead) {
+      const json = res.json.bind(res);
+      res.json = (body) => {
+        if (/^\/api\/speakers\//.test(req.path) && isWithdrawn(body?.name)) return res.status(404).send({ error: "Speaker not found" });
+        return json(req.path === "/api/contact" ? publicContact(body) : publicContent(body));
+      };
+    }
+    next();
+  });
 
   // Example API routes
   app.get("/api/ping", (_req, res) => {

@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export interface FAQItem {
@@ -23,7 +24,7 @@ async function fetchActiveFAQ(locale?: "tr" | "en"): Promise<FAQItem[]> {
   const url = locale ? `/api/faq/active?locale=${locale}` : "/api/faq/active";
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch FAQ");
-  return res.json();
+  return publicContent(await res.json());
 }
 
 async function addFAQItem(item: { question: string; answer: string; active?: boolean }): Promise<FAQItem> {

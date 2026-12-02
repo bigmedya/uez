@@ -1,3 +1,4 @@
+import { publicContact } from "@shared/publicContent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export interface ContactCard {
@@ -57,7 +58,8 @@ async function fetchContact(locale?: string): Promise<ContactData> {
   const url = locale === "en" || locale === "tr" ? `/api/contact?locale=${locale}` : "/api/contact";
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch contact data");
-  return res.json();
+  const data = await res.json();
+  return locale ? publicContact(data) : data;
 }
 
 async function updateContact(data: Partial<ContactData>): Promise<ContactData> {

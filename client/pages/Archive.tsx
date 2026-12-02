@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useParams, useLocation, Link } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -136,7 +137,7 @@ export default function Archive() {
     const filterYear = getFilterYear(year);
     
     fetch(`/api/speakers?year=${filterYear}&locale=${locale}`)
-      .then(res => res.json())
+      .then(res => res.json()).then(publicContent)
       .then(data => {
         let speakersList: Speaker[] = [];
         if (Array.isArray(data)) {
@@ -185,7 +186,7 @@ export default function Archive() {
     const programUrl = locale ? `/api/program?year=${filterYear}&locale=${locale}` : `/api/program?year=${filterYear}`;
     
     fetch(programUrl)
-      .then(res => res.json())
+      .then(res => res.json()).then(publicContent)
       .then(data => {
         if (data.days) {
           setProgramDays(data.days);

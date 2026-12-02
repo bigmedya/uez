@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getApiBase } from "@shared/getApiBase";
 
@@ -35,7 +36,11 @@ async function fetchSponsors(year?: string, locale?: string): Promise<SponsorsDa
   const path = qs ? `/api/sponsors?${qs}` : "/api/sponsors";
   const res = await fetch(`${getApiBase()}${path}`);
   if (!res.ok) throw new Error("Failed to fetch sponsors");
-  return res.json();
+  const data = await res.json();
+  if (!year && !locale) return data;
+  const filtered = publicContent(data);
+  filtered.categories = filtered.categories.filter((category: SponsorCategory) => category.sponsors.some(sponsor => sponsor.active));
+  return filtered;
 }
 
 async function updateSponsorsData(data: SponsorsData): Promise<SponsorsData> {

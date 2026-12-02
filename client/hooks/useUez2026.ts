@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export type Uez2026Locale = "tr" | "en";
@@ -84,7 +85,7 @@ async function fetchUEZ2026(): Promise<UEZ2026DataRaw> {
 async function fetchPublicUEZ2026(locale: Uez2026Locale = "tr"): Promise<UEZ2026Data> {
   const res = await fetch(`/api/uez2026/public?locale=${locale}`);
   if (!res.ok) throw new Error("Failed to fetch UEZ 2026 data");
-  return res.json();
+  return publicContent(await res.json());
 }
 
 async function updateUEZ2026(data: Partial<UEZ2026DataRaw>): Promise<UEZ2026DataRaw> {

@@ -1,3 +1,4 @@
+import { publicContent } from "@shared/publicContent";
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -19,7 +20,7 @@ export default function ContractPage() {
   const navigate = useNavigate();
   const locale = i18n.language?.startsWith("en") ? "en" : "tr";
   // Extract slug from pathname (e.g., "/cerez-politikasi" -> "cerez-politikasi")
-  const slug = location.pathname.replace(/^\//, "");
+  const slug = location.pathname.replace(/^\/|\/$/g, "");
   const [contract, setContract] = useState<Contract | null>(null);
   const [loading, setLoading] = useState(true);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -29,7 +30,7 @@ export default function ContractPage() {
       try {
         const res = await fetch(`/api/contracts/slug/${slug}?locale=${locale}`);
         if (res.ok) {
-          const data = await res.json();
+          const data = publicContent(await res.json());
           setContract(data);
         } else {
           navigate("/404");
