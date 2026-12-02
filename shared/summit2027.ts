@@ -23,8 +23,12 @@ export const SOCIAL_LINKS = [
 // Dates are explicit in Türkiye time; an opening time has not been announced.
 export const COUNTDOWN_VISIBLE_AT = Date.parse("2027-03-08T00:00:00+03:00");
 export const SUMMIT_START_AT = Date.parse("2027-04-08T00:00:00+03:00");
-export function summitCountdown(now: number) {
-  if (now < COUNTDOWN_VISIBLE_AT || now >= SUMMIT_START_AT) return null;
+export function summitCountdown(now: number, showBeforeMarch = false) {
+  if (
+    (!showBeforeMarch && now < COUNTDOWN_VISIBLE_AT) ||
+    now >= SUMMIT_START_AT
+  )
+    return null;
   const minutes = Math.ceil((SUMMIT_START_AT - now) / 60000);
   return {
     days: Math.floor(minutes / 1440),

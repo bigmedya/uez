@@ -14,7 +14,7 @@ export default function ClosingPage() {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
-  const countdown = now === null ? null : summitCountdown(now);
+  const countdown = now === null ? null : summitCountdown(now, true);
   return (
     <div className="uez-2027">
       <header className="summit-header">
@@ -44,31 +44,38 @@ export default function ClosingPage() {
             <a className="summit-archive" href="/arsiv/2026/zirve/">
               2026 arşivini keşfedin <span aria-hidden="true">↗</span>
             </a>
-            {countdown && (
-              <div
-                className="summit-countdown"
-                role="timer"
-                aria-label="Zirveye kalan süre"
-              >
-                {[
-                  [countdown.days, "Gün"],
-                  [countdown.hours, "Saat"],
-                  [countdown.minutes, "Dakika"],
-                ].map(([value, label]) => (
-                  <div key={label}>
-                    <strong>{String(value).padStart(2, "0")}</strong>
-                    <span>{label}</span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
-          <div className="summit-orbit" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <span>2027</span>
-          </div>
+          <aside
+            className="summit-timer-panel"
+            aria-label="UEZ 2027 geri sayım"
+          >
+            <p className="summit-timer-eyebrow">
+              16. ULUSLARARASI EKONOMİ ZİRVESİ
+            </p>
+            <h2>Buluşmaya kalan süre</h2>
+            <div
+              className="summit-countdown"
+              role="timer"
+              aria-label="Zirveye kalan süre"
+            >
+              {[
+                [countdown?.days, "Gün"],
+                [countdown?.hours, "Saat"],
+                [countdown?.minutes, "Dakika"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <strong>
+                    {value === undefined ? "—" : String(value).padStart(2, "0")}
+                  </strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="summit-timer-bottom">
+              <span>8–11 Nisan 2027</span>
+              <span>Sapanca</span>
+            </div>
+          </aside>
           <a className="summit-scroll" href="#yeni-denge">
             Yeni bir dönemin gündemi <span aria-hidden="true">↓</span>
           </a>

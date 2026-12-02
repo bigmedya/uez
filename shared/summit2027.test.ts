@@ -10,6 +10,7 @@ import { publicContent, publicContact } from "./publicContent";
 describe("2027 launch", () => {
   it("activates at midnight Türkiye time on March 8, counts days/hours/minutes and stops April 8", () => {
     expect(summitCountdown(COUNTDOWN_VISIBLE_AT - 1)).toBeNull();
+    expect(summitCountdown(COUNTDOWN_VISIBLE_AT - 1, true)?.days).toBe(31);
     expect(summitCountdown(COUNTDOWN_VISIBLE_AT)).toEqual({
       days: 31,
       hours: 0,
@@ -40,6 +41,10 @@ describe("2027 launch", () => {
     expect(result.sponsors).toEqual([{ name: "Diğer sponsor" }]);
     expect(result.title).toBe(original.title);
     expect(original.speakers).toHaveLength(2);
+  });
+  it("removes the empty withdrawn opening slot while keeping other sessions", () => {
+    const rows = [{ time: "09:15", speakerIds: [1076], moderators: [] }, { time: "09:20", speakerIds: [42], moderators: [] }];
+    expect(publicContent(rows)).toEqual([rows[1]]);
   });
   it("removes legacy mail and hotel map without losing other contact details", () => {
     const result = publicContact({

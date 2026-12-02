@@ -119,39 +119,6 @@
   letter-spacing: 0.08em;
   color: #c8b8d2;
 }
-.summit-orbit {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  right: -60px;
-  top: 23%;
-  opacity: 0.3;
-  transform: rotate(-22deg);
-  pointer-events: none;
-}
-.summit-orbit i {
-  position: absolute;
-  inset: 0;
-  border: 1px solid #efc8aa;
-  border-radius: 50%;
-}
-.summit-orbit i:nth-child(2) {
-  inset: 55px -80px;
-  transform: rotate(60deg);
-}
-.summit-orbit i:nth-child(3) {
-  inset: 110px -120px;
-  transform: rotate(120deg);
-}
-.summit-orbit span {
-  position: absolute;
-  top: 44%;
-  left: 24%;
-  font-size: 100px;
-  letter-spacing: -0.08em;
-  color: #ffffff55;
-  font-weight: 300;
-}
 .summit-section {
   padding: 100px clamp(24px, 7vw, 120px);
   display: grid;
@@ -280,13 +247,6 @@
     min-height: 760px;
     min-height: 100svh;
   }
-  .summit-orbit {
-    width: 430px;
-    height: 430px;
-    right: -290px;
-    top: 30%;
-    opacity: 0.18;
-  }
   .summit-eyebrow {
     letter-spacing: 0.1em;
     font-size: 11px;
@@ -326,5 +286,122 @@
   }
   .summit-stats-note {
     margin-top: 0;
+  }
+}
+
+/* Two-column hero follows the 2026 stage/video composition. */
+.summit-hero {
+  min-height: 680px;
+  padding-top: 175px;
+  padding-bottom: 115px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.summit-hero h1 {
+  font-size: clamp(44px, 5vw, 76px);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+.summit-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  margin-bottom: 22px;
+}
+.summit-date {
+  font-size: clamp(20px, 2vw, 28px);
+}
+.summit-archive {
+  border-radius: 10px;
+  background: linear-gradient(110deg, #963e81, #573070);
+  border-color: #ba729d;
+  margin-top: 28px;
+}
+.summit-timer-panel {
+  width: 100%;
+  padding: clamp(24px, 3vw, 44px);
+  border: 1px solid #c39cc74d;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #694778aa, #301b41dd);
+  box-shadow:
+    0 24px 70px #10081955,
+    inset 0 1px 0 #ffffff18;
+}
+.summit-timer-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  color: #dcc6e5;
+}
+.summit-timer-panel h2 {
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  margin-top: 16px;
+}
+.summit-countdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0;
+}
+.summit-countdown div {
+  align-items: center;
+  padding: 22px 4px;
+  background: #24132e99;
+  border: 1px solid #d3b3dc26;
+  border-radius: 12px;
+  gap: 8px;
+}
+.summit-countdown strong {
+  font-size: clamp(34px, 4vw, 60px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.summit-countdown span {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+}
+.summit-timer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff20;
+  font-size: 13px;
+  color: #e2d3e8;
+}
+@media (max-width: 960px) {
+  .summit-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 38px;
+    padding-top: 145px;
+    padding-bottom: 100px;
+  }
+  .summit-hero-content {
+    max-width: 640px;
+  }
+  .summit-timer-panel {
+    max-width: 640px;
+  }
+  .summit-hero h1 {
+    font-size: clamp(44px, 8vw, 68px);
+  }
+  .summit-countdown strong {
+    font-size: clamp(38px, 7vw, 56px);
+  }
+}
+@media (max-width: 420px) {
+  .summit-timer-panel {
+    padding: 24px 18px;
+  }
+  .summit-countdown {
+    gap: 8px;
+  }
+  .summit-timer-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.08em;
   }
 }
