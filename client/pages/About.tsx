@@ -7,7 +7,7 @@ export default function About() {
       <div className="bg-purple-dark">
         <Header />
       </div>
-      <main className="bg-[#faf8f5] py-16 lg:py-24">
+      <main className="bg-gray-light py-16 lg:py-24">
         <article className="max-w-4xl mx-auto px-6">
           <p className="text-purple-primary tracking-widest text-sm mb-6">
             HAKKIMIZDA

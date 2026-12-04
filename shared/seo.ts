@@ -14,7 +14,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/": "Ana Sayfa",
   "/hakkimizda/": "Hakkımızda",
   "/uez-2026/": "UEZ 2026 Etkinlik Bilgisi",
-  "/paketler/": "Paketler",
+  "/paketler/": "Katılım Paketleri",
   "/bize-ulasin/": "Bize Ulaşın",
   "/stars-of-regions/": "Stars of Region",
   "/m/": "Mobil Etkinlik",
@@ -28,18 +28,18 @@ const ROUTE_TITLES: Record<string, string> = {
 const ROUTE_DESCRIPTIONS: Record<string, string> = {
   "/": DEFAULT_DESCRIPTION,
   "/hakkimizda/":
-    "Uluslararası Ekonomi Zirvesi hakkında bilgi edinin. Dayanıklı ve sürdürülebilir bir küresel sisteme geçişin pusulası.",
+    "2012'den bu yana iş dünyasını, ekonomi yönetimini ve dünyaca tanınmış isimleri buluşturan Uluslararası Ekonomi Zirvesi'nin 16 yıllık hikâyesi.",
   "/uez-2026/":
-    "UEZ 2026 etkinlik bilgileri, konular, program ve Sapanca'da gerçekleşen zirve detayları.",
-  "/paketler/": "UEZ 2026 katılım paketleri, sponsorluk seçenekleri ve fırsatlar.",
-  "/bize-ulasin/": "UEZ 2027 iletişim bilgileri, adres ve bize ulaşın formu.",
+    "UEZ 2026 \"Büyük Dönüşüm\" temasıyla Sapanca'da 1.500'ü aşkın katılımcıyı buluşturdu. Konuşmacılar, program ve zirveden kareler.",
+  "/paketler/": "UEZ 2027 katılım paketleri ve kayıt bilgileri çok yakında bu sayfada.",
+  "/bize-ulasin/": "UEZ 2027 kayıt, sponsorluk ve basın talepleriniz için bizimle iletişime geçin.",
   "/stars-of-regions/": "Bölgelerin Yıldızları ödülü ve katılımcı bilgileri.",
   "/m/": "UEZ 2027 mobil etkinlik sayfası.",
-  "/cerez-politikasi/": "UEZ web sitesi çerez kullanım politikası.",
-  "/acik-riza-metni/": "UEZ açık rıza ve kişisel veri işleme metni.",
-  "/aydinlatma-metni/": "UEZ aydınlatma metni ve KVKK bilgilendirmesi.",
-  "/teslimat-ve-iade-sartlari/": "UEZ teslimat ve iade şartları.",
-  "/mesafeli-satis-sozlesmesi/": "UEZ mesafeli satış sözleşmesi.",
+  "/cerez-politikasi/": "Uluslararası Ekonomi Zirvesi Çerez Politikası.",
+  "/acik-riza-metni/": "Uluslararası Ekonomi Zirvesi Açık Rıza Metni.",
+  "/aydinlatma-metni/": "Uluslararası Ekonomi Zirvesi Aydınlatma Metni.",
+  "/teslimat-ve-iade-sartlari/": "Uluslararası Ekonomi Zirvesi Teslimat ve İade Şartları.",
+  "/mesafeli-satis-sozlesmesi/": "Uluslararası Ekonomi Zirvesi Mesafeli Satış Sözleşmesi.",
 };
 const ADMIN_BASE_PATH = "/uezyonetim";
 ROUTE_TITLES[`${ADMIN_BASE_PATH}/login/`] = "Yönetim Girişi";
@@ -89,7 +89,7 @@ export function getPageDescription(pathname: string, year?: string): string {
   if (path === "/") return SUMMIT_DESCRIPTION;
   if (path.startsWith("/arsiv/")) {
     const y = year ?? path.replace("/arsiv/", "").split("/")[0];
-    return `Uluslararası Ekonomi Zirvesi ${y} etkinliğine ait konuşmacılar, program ve sponsor bilgileri.`;
+    return `Uluslararası Ekonomi Zirvesi ${y} arşivi: konuşmacılar, program ve sponsorlar.`;
   }
   if (path.startsWith(ADMIN_BASE_PATH)) return DEFAULT_DESCRIPTION;
   return ROUTE_DESCRIPTIONS[path] ?? DEFAULT_DESCRIPTION;
@@ -195,18 +195,18 @@ function getStaticBodyContent(path: string, origin: string): string {
   let mainContent = DEFAULT_DESCRIPTION;
 
   if (path === "/") {
-    return `<main><section><p>16. ULUSLARARASI EKONOMİ ZİRVESİ</p><h1>YENİ DENGE ARAYIŞI</h1><p>8–11 Nisan 2027 · Sapanca</p><p>İş dünyası 16. kez UEZ’de buluşuyor</p><a href="/arsiv/2026/zirve/">2026 arşivini keşfedin</a></section><section><h2>Yeni Denge Arayışı</h2><p>${THEME_TEXT}</p></section><section><h2>UEZ’in gücü</h2><p>${STRENGTH_TEXT}</p><p>16 yıl aralıksız · 1.500+ katılımcı · 2.078 haber · 81,4 milyon medya erişimi</p><small>2026 verileri</small></section></main>`;
+    return `<main><section><p>16. ULUSLARARASI EKONOMİ ZİRVESİ</p><h1>YENİ DENGE ARAYIŞI</h1><p>8–11 Nisan 2027 · Sapanca</p><p>İş dünyası 16. kez UEZ’de buluşuyor</p><nav aria-label="Arşiv yılları">${archiveItems}</nav></section><section><h2>Yeni Denge Arayışı</h2><p>${THEME_TEXT}</p></section><section><h2>UEZ’in gücü</h2><p>${STRENGTH_TEXT}</p><p>16 yıl aralıksız · 1.500+ katılımcı · 2.078 haber · 81,4 milyon medya erişimi</p><small>2026 verileri</small></section></main>`;
   } else if (path === "/hakkimizda/") {
     h1 = "Hakkımızda";
     mainContent =
       "Uluslararası Ekonomi Zirvesi (UEZ), küresel ekonomi gündemini şekillendiren önde gelen bir platformdur.";
   } else if (path === "/uez-2026/") {
-    h1 = "UEZ 2026 Etkinlik Bilgisi";
+    h1 = "UEZ 2026 Arşivi";
     mainContent =
-      "UEZ 2026, 9-12 Nisan tarihlerinde Sapanca'da gerçekleşen. Konular, program ve zirve bilgileri.";
+      ROUTE_DESCRIPTIONS["/uez-2026/"];
   } else if (path === "/paketler/") {
     h1 = "Paketler";
-    mainContent = "Katılım ve sponsorluk paketleri hakkında bilgi alın.";
+    mainContent = ROUTE_DESCRIPTIONS["/paketler/"];
   } else if (path === "/bize-ulasin/") {
     h1 = "Bize Ulaşın";
     mainContent = "Sorularınız için iletişim formunu kullanın veya iletişim bilgilerimizden bize ulaşın.";

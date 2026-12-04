@@ -26,9 +26,14 @@ export function publicContent<T>(value: T): T {
           if (!item || typeof item !== "object") return true;
           const row = item as Record<string, unknown>;
           // Do not leave an empty opening slot after its sole speaker is withdrawn.
-          if (row.time && Array.isArray(row.speakerIds) &&
-              (row.speakerIds.length > 0 || row.id === 406) && row.speakerIds.every(id => id === 1076) &&
-              (!Array.isArray(row.moderators) || row.moderators.length === 0)) return false;
+          if (
+            row.time &&
+            Array.isArray(row.speakerIds) &&
+            (row.speakerIds.length > 0 || row.id === 406) &&
+            row.speakerIds.every((id) => id === 1076) &&
+            (!Array.isArray(row.moderators) || row.moderators.length === 0)
+          )
+            return false;
           // Match identities, never whole biographies: other speakers remain intact.
           return (
             ![row.name, row.name_en, row.slug, row.company, row.companyEn].some(
@@ -77,7 +82,8 @@ export function publicContact<T>(value: T): T {
     result.contactCards = result.contactCards
       .filter(
         (card) =>
-          !/kayıt|kayit|registration/i.test(card.title) &&
+          !/kayıt|kayit|registration|basın|basin|press/i.test(card.title) &&
+          card.icon !== "press" &&
           card.lines.some((line) => line.trim()),
       )
       .map((card) =>

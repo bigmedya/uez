@@ -1,20 +1,10 @@
-import { useEffect, useState } from "react";
-import {
-  THEME_TEXT,
-  STRENGTH_TEXT,
-  SOCIAL_LINKS,
-  summitCountdown,
-} from "@shared/summit2027";
+import ArchiveMenu from "@/components/ArchiveMenu";
+import { useState } from "react";
+import { THEME_TEXT, STRENGTH_TEXT, SOCIAL_LINKS } from "@shared/summit2027";
 import "./ClosingPage.css";
 
 export default function ClosingPage() {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const countdown = now === null ? null : summitCountdown(now, true);
+  const [playing, setPlaying] = useState(false);
   return (
     <div className="uez-2027">
       <header className="summit-header">
@@ -22,6 +12,7 @@ export default function ClosingPage() {
           <img src="/logo.png" alt="Uluslararası Ekonomi Zirvesi" />
         </a>
         <nav aria-label="Ana menü">
+          <ArchiveMenu />
           <a href="/hakkimizda/">Hakkımızda</a>
           <a href="/bize-ulasin/">Bize Ulaşın</a>
         </nav>
@@ -41,40 +32,33 @@ export default function ClosingPage() {
             <p className="summit-tagline">
               İş dünyası 16. kez UEZ'de buluşuyor
             </p>
-            <a className="summit-archive" href="/arsiv/2026/zirve/">
-              2026 arşivini keşfedin <span aria-hidden="true">↗</span>
-            </a>
           </div>
-          <aside
-            className="summit-timer-panel"
-            aria-label="UEZ 2027 geri sayım"
-          >
-            <p className="summit-timer-eyebrow">
-              16. ULUSLARARASI EKONOMİ ZİRVESİ
-            </p>
-            <h2>Buluşmaya kalan süre</h2>
-            <div
-              className="summit-countdown"
-              role="timer"
-              aria-label="Zirveye kalan süre"
-            >
-              {[
-                [countdown?.days, "Gün"],
-                [countdown?.hours, "Saat"],
-                [countdown?.minutes, "Dakika"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <strong>
-                    {value === undefined ? "—" : String(value).padStart(2, "0")}
-                  </strong>
-                  <span>{label}</span>
-                </div>
-              ))}
+          <aside className="summit-video-panel" aria-label="UEZ 2026 videosu">
+            <div className="summit-video-frame">
+              {playing ? (
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/64Bq0_cpUqg?autoplay=1&rel=0&playsinline=1"
+                  title="UEZ 2026 zirve videosu"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  aria-label="UEZ 2026 videosunu oynat"
+                >
+                  <img
+                    src="https://bigdigital.com.tr/uez-youtube.jpg"
+                    alt="UEZ 2026 zirvesinden"
+                  />
+                  <span className="summit-video-play" aria-hidden="true">
+                    ▶
+                  </span>
+                </button>
+              )}
             </div>
-            <div className="summit-timer-bottom">
-              <span>8–11 Nisan 2027</span>
-              <span>Sapanca</span>
-            </div>
+            <p>UEZ 2026 · Büyük Dönüşüm</p>
           </aside>
           <a className="summit-scroll" href="#yeni-denge">
             Yeni bir dönemin gündemi <span aria-hidden="true">↓</span>

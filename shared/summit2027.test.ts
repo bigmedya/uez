@@ -5,7 +5,7 @@ import {
   SUMMIT_START_AT,
   SUMMIT_TITLE,
 } from "./summit2027";
-import { getFullTitle, injectSeoIntoIndexHtml } from "./seo";
+import { getFullTitle, getPageDescription, injectSeoIntoIndexHtml } from "./seo";
 import { publicContent, publicContact } from "./publicContent";
 describe("2027 launch", () => {
   it("activates at midnight Türkiye time on March 8, counts days/hours/minutes and stops April 8", () => {
@@ -43,10 +43,13 @@ describe("2027 launch", () => {
     expect(original.speakers).toHaveLength(2);
   });
   it("removes the empty withdrawn opening slot while keeping other sessions", () => {
-    const rows = [{ time: "09:15", speakerIds: [1076], moderators: [] }, { time: "09:20", speakerIds: [42], moderators: [] }];
+    const rows = [
+      { time: "09:15", speakerIds: [1076], moderators: [] },
+      { time: "09:20", speakerIds: [42], moderators: [] },
+    ];
     expect(publicContent(rows)).toEqual([rows[1]]);
   });
-  it("removes legacy mail and hotel map without losing other contact details", () => {
+  it("removes legacy mail and hotel map and withdrawn press details", () => {
     const result = publicContact({
       contactCards: [
         {
@@ -59,11 +62,15 @@ describe("2027 launch", () => {
       ],
       mapSection: { venueName: "NG Enjoy Otel" },
     });
-    expect(result.contactCards).toHaveLength(2);
+    expect(result.contactCards).toHaveLength(1);
     expect(result.contactCards[0].lines).toEqual(["Sapanca"]);
-    expect(result.contactCards[1].lines).toEqual(["basin@example.com"]);
     expect(result.mapSection).toBeNull();
     expect(publicContent("NG Enjoy Otel, Sapanca")).toBe("Sapanca");
+  });
+  it("serves the requested per-page descriptions", () => {
+    expect(getPageDescription("/paketler/")).toBe("UEZ 2027 katılım paketleri ve kayıt bilgileri çok yakında bu sayfada.");
+    expect(getPageDescription("/arsiv/2015/")).toBe("Uluslararası Ekonomi Zirvesi 2015 arşivi: konuşmacılar, program ve sponsorlar.");
+    expect(getPageDescription("/uez-2026/")).toContain("Sapanca'da");
   });
   it("uses 2027 metadata and preserves archive year labels", () => {
     expect(getFullTitle("/")).toBe(SUMMIT_TITLE);

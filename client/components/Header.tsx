@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 // Arşiv yılları (geçmiş etkinlikler); güncel etkinlik /uez-2026 linkinden gidilir, menüde 2026 yok
 const archiveYears = [
+  { year: "2026", labelKey: "archiveYear_2026", subItemKeys: ["speakers", "program", "sponsors"] },
   { year: "2025", labelKey: "archiveYear_2025", subItemKeys: ["speakers", "program", "sponsors", "uez2025"] },
   { year: "2024", labelKey: "archiveYear_2024", subItemKeys: ["speakers", "program", "sponsors", "uez2024"] },
   { year: "2023", labelKey: "archiveYear_2023", subItemKeys: ["speakers", "program", "sponsors", "uez2023"] },
@@ -181,7 +182,7 @@ export default function Header() {
                                     key={subKey}
                                     to={subKey.startsWith("uez")
                                       ? `/arsiv/${item.year}#uez`
-                                      : `/arsiv/${item.year}#${subItemKeyToAnchor[subKey] || subKey}`
+                                      : `${item.year === "2026" ? "/arsiv/2026/zirve/" : `/arsiv/${item.year}`}#${subItemKeyToAnchor[subKey] || subKey}`
                                     }
                                     className="block px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
                                     onClick={() => {
@@ -385,7 +386,7 @@ export default function Header() {
                                   key={subKey}
                                   to={subKey.startsWith("uez")
                                     ? `/arsiv/${item.year}#uez`
-                                    : `/arsiv/${item.year}#${subItemKeyToAnchor[subKey] || subKey}`
+                                    : `${item.year === "2026" ? "/arsiv/2026/zirve/" : `/arsiv/${item.year}`}#${subItemKeyToAnchor[subKey] || subKey}`
                                   }
                                   className="block text-white/60 text-sm hover:text-orange-primary transition-colors py-1.5"
                                   onClick={() => {

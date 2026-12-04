@@ -1,7 +1,7 @@
 export const SUMMIT_TITLE =
-  "UEZ 2027 · Yeni Denge Arayışı · 8–11 Nisan 2027 Sapanca";
+  "UEZ 2027 · Yeni Denge Arayışı · 8–11 Nisan 2027, Sapanca";
 export const SUMMIT_DESCRIPTION =
-  "İş dünyası 16. kez UEZ’de buluşuyor. 8–11 Nisan 2027, Sapanca. Yeni Denge Arayışı.";
+  "16. Uluslararası Ekonomi Zirvesi, \"Yeni Denge Arayışı\" temasıyla 8–11 Nisan 2027'de Sapanca'da. İş dünyası 16. kez UEZ'de buluşuyor.";
 export const THEME_TEXT =
   "Ticaret gerilimleri, enerji baskısı, borç yükü ve yapay zeka yatırımları dünya ekonomisini farklı yönlere çekiyor. Büyüme, istikrar ve rekabet dengeleri yeniden kuruluyor. UEZ 2027, ülkelerin ve şirketlerin bu arayışta nasıl yol alacağını tartışıyor.";
 export const STRENGTH_TEXT =

@@ -1,3 +1,4 @@
+import ConsentSnippetGuard from "@/components/ConsentSnippetGuard";
 import { Toaster } from "sonner";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AppHead } from "@/components/AppHead";
@@ -5,7 +6,7 @@ import ClosingPage from "@/pages/ClosingPage";
 import Index from "@/pages/Index";
 import About from "@/pages/About";
 import UEZ2026 from "@/pages/UEZ2026";
-import Packages from "@/pages/Packages";
+import PackagesComingSoon from "@/pages/PackagesComingSoon";
 import Contact from "@/pages/Contact";
 import Archive from "@/pages/Archive";
 import ContractPage from "@/pages/ContractPage";
@@ -57,11 +58,13 @@ export function AppRoutes() {
     if (["#program", "#sponsorlar", "#konusmacilar"].includes(hash)) {
       return <Navigate to={"/arsiv/2026/zirve/" + search + hash} replace />;
     }
-    return <><AppHead /><ClosingPage /></>;
+    return <><AppHead />
+      <ConsentSnippetGuard /><ClosingPage /></>;
   }
   return (
     <>
       <AppHead />
+      <ConsentSnippetGuard />
       <Toaster position="top-center" richColors closeButton />
       <PWAInstallModal />
       <AdminAuthProvider>
@@ -76,7 +79,7 @@ export function AppRoutes() {
           <Route path="/hakkimizda/" element={<About />} />
           <Route path="/uez-2026/" element={<UEZ2026 />} />
           <Route path="/kayit-ol/" element={<NotFound />} />
-          <Route path="/paketler/" element={<Navigate to="/" replace />} />
+          <Route path="/paketler/" element={<PackagesComingSoon />} />
           <Route path="/bize-ulasin/" element={<Contact />} />
           <Route path="/stars-of-regions/" element={<StarsOfRegions />} />
           <Route path="/m" element={<Navigate to="/arsiv/2026/zirve/" replace />} />

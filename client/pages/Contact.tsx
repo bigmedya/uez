@@ -153,7 +153,7 @@ export default function Contact() {
                         <div>
                           <h3 className="font-semibold text-purple-dark text-lg mb-1">{card.title}</h3>
                           {card.lines.map((line, idx) => (
-                            <p key={idx} className="text-gray-text">{line}</p>
+                            <p key={idx} className="text-gray-text break-words">{/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(line.trim()) ? <a href={`mailto:${line.trim()}`} className="underline underline-offset-4">{line}</a> : line}</p>
                           ))}
                         </div>
                       </div>
